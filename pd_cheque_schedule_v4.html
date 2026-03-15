@@ -1,0 +1,238 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --brand: #1a56db; --brand-light: #e8f0fe; --brand-dark: #1240a8;
+    --danger-light: #fde8e8; --danger: #e02424;
+    --border: #d1d5db; --bg: #f3f4f6; --card: #fff;
+    --text: #111827; --muted: #6b7280; --total-bg: #e8f0fe;
+  }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); }
+  .page { padding: 1.25rem; max-width: 980px; margin: 0 auto; }
+  .card { background: var(--card); border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.07); overflow: hidden; }
+  .card-header { background: var(--brand); padding: .75rem 1.5rem 1rem; text-align: center; }
+  .company-name { font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+  .form-title { font-size: 12.5px; color: rgba(255,255,255,0.8); margin-top: 3px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .divider-line { border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 7px 0 0; }
+  .meta { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); background: #fafbff; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .mf { display: flex; flex-direction: column; gap: 3px; }
+  .ml { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .mi { border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 13px; color: var(--text); font-family: inherit; outline: none; transition: border-color .15s, box-shadow .15s; }
+  .mi:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(26,86,219,.1); }
+  .tw { padding: 0 1.5rem 1rem; }
+  .tb-tool { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 7px; }
+  .tb-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .add-btn { display: flex; align-items: center; gap: 5px; background: var(--brand); color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .add-btn:hover { background: var(--brand-dark); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th { background: #f0f4ff; color: #1240a8; font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; padding: 8px 6px; border: 1px solid #c7d7f7; text-align: center; }
+  tbody tr { border-bottom: 1px solid #eef0f4; }
+  tbody tr:hover { background: #f5f8ff; }
+  tbody td { border: 1px solid #eef0f4; padding: 2px 3px; }
+  .nc { width: 32px; text-align: center; color: var(--muted); font-size: 11px; font-weight: 600; padding: 5px 3px; }
+  .ci { width: 100%; border: 1px solid transparent; border-radius: 4px; padding: 5px 6px; font-size: 12px; font-family: inherit; color: var(--text); background: transparent; outline: none; }
+  .ci:hover { border-color: #c7d7f7; background: #fff; }
+  .ci:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 2px rgba(26,86,219,.08); }
+  .ci.r { text-align: right; }
+  .ci.l { text-align: left; }
+  .db { width: 26px; height: 26px; background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--muted); margin: 0 auto; }
+  .db:hover { background: var(--danger-light); border-color: #fca5a5; color: var(--danger); }
+  tfoot .tr td { background: var(--total-bg) !important; border-top: 2px solid #b6cef7; padding: 8px 8px; }
+  .tl { text-align: right; font-size: 12px; font-weight: 600; color: #1240a8; }
+  .tv { text-align: right; font-size: 13px; font-weight: 700; color: #1240a8; }
+  .empty { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; }
+  .sig { margin: 0 1.5rem 1rem; padding: .9rem 1.2rem; background: #fafbff; border: 1px solid var(--border); border-radius: 8px; display: flex; gap: 1.5rem; }
+  .sf { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .sl { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .si { border: none; border-bottom: 2px solid var(--border); background: transparent; font-family: 'Georgia', serif; font-size: 14px; color: var(--text); padding: 3px 2px; outline: none; font-style: italic; width: 100%; }
+  .si:focus { border-bottom-color: var(--brand); }
+  .abar { display: flex; gap: 10px; justify-content: flex-end; padding: 0 1.5rem 1.5rem; }
+  .bp { display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--border); color: var(--text); border-radius: 7px; padding: 8px 18px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .bp:hover { border-color: var(--brand); color: var(--brand); }
+  .bpdf { display: flex; align-items: center; gap: 6px; background: var(--brand); border: 1.5px solid var(--brand); color: #fff; border-radius: 7px; padding: 8px 18px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .bpdf:hover { background: var(--brand-dark); }
+  @media print { .abar,.add-btn,.db{display:none!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc} .ci,.mi,.si{border-color:#ccc!important;background:#fff!important} }
+</style>
+
+<div class="page"><div class="card">
+  <div class="card-header">
+    <div class="company-name">Palligoda Group Of Company (Pvt) Limited</div>
+    <hr class="divider-line" />
+    <div class="form-title">Post Dated Cheques Management Schedule</div>
+  </div>
+
+  <div class="meta">
+    <div class="mf"><div class="ml">Account Number</div><input class="mi" id="m-acc" placeholder="Enter account number" /></div>
+    <div class="mf"><div class="ml">Customer Name</div><input class="mi" id="m-name" placeholder="Enter customer name" /></div>
+    <div class="mf"><div class="ml">Branch / Business Unit</div><input class="mi" id="m-branch" placeholder="Enter branch" /></div>
+  </div>
+
+  <div class="tw">
+    <div class="tb-tool">
+      <div class="tb-title">Cheque Entries <span id="badge" style="background:#e8f0fe;color:#1a56db;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:6px;">0 rows</span></div>
+      <button class="add-btn" onclick="addRow()">+ Add Row</button>
+    </div>
+    <table>
+      <thead><tr>
+        <th style="width:32px">#</th>
+        <th style="width:95px">Banking Date</th>
+        <th style="width:68px">Bank Code</th>
+        <th style="width:75px">Branch Code</th>
+        <th>Drawer of Cheque</th>
+        <th style="width:85px">Cheque No.</th>
+        <th style="width:115px">Cheque Amount</th>
+        <th style="width:32px"></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+      <tfoot><tr class="tr">
+        <td colspan="6" class="tl">Grand Total</td>
+        <td class="tv" id="total">0.00</td>
+        <td></td>
+      </tr></tfoot>
+    </table>
+    <div id="empty" class="empty">No entries yet — click <strong>+ Add Row</strong> to begin</div>
+  </div>
+
+  <div class="sig">
+    <div class="sf"><div class="sl">Authorized Signature</div><input class="si" id="sig-name" placeholder="Sign here…" /></div>
+    <div class="sf" style="max-width:180px"><div class="sl">Date</div><input class="si" id="sig-date" type="date" style="font-style:normal;font-size:12px;" /></div>
+  </div>
+
+  <div class="abar">
+    <button class="bp" onclick="window.print()">&#128438; Print</button>
+    <button class="bpdf" id="pdf-btn" onclick="savePDF()">&#128196; Save as PDF</button>
+  </div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+function updateUI(){
+  const rows=document.querySelectorAll('#tbody tr');
+  const n=rows.length;
+  document.getElementById('empty').style.display=n?'none':'block';
+  document.getElementById('badge').textContent=n+(n===1?' row':' rows');
+  rows.forEach((tr,i)=>tr.querySelector('.nc').textContent=i+1);
+  recalc();
+}
+function recalc(){
+  let t=0;
+  document.querySelectorAll('.amt').forEach(i=>{const v=parseFloat(i.value.replace(/,/g,''));if(!isNaN(v))t+=v;});
+  document.getElementById('total').textContent=t.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function addRow(){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="nc"></td>
+    <td><input class="ci" type="date" style="font-size:11.5px;"/></td>
+    <td><input class="ci" placeholder="e.g. 7010" maxlength="8"/></td>
+    <td><input class="ci" placeholder="e.g. 001" maxlength="8"/></td>
+    <td><input class="ci l" placeholder="Drawer name"/></td>
+    <td><input class="ci" placeholder="Cheque no."/></td>
+    <td><input class="ci r amt" placeholder="0.00"/></td>
+    <td><button class="db" onclick="this.closest('tr').remove();updateUI();" title="Remove">&#10005;</button></td>`;
+  const ai=tr.querySelector('.amt');
+  ai.addEventListener('input',recalc);
+  ai.addEventListener('blur',function(){const v=parseFloat(this.value.replace(/,/g,''));if(!isNaN(v))this.value=v.toFixed(2);recalc();});
+  document.getElementById('tbody').appendChild(tr);
+  updateUI();
+  tr.querySelector('.ci.l').focus();
+}
+function getVal(id){return document.getElementById(id).value.trim();}
+function savePDF(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const pw=210, margin=14;
+
+  // Company name
+  doc.setFontSize(14);
+  doc.setFont('helvetica','bold');
+  doc.setTextColor(26,86,219);
+  doc.text('Palligoda Group Of Company (Pvt) Limited', pw/2, 14, {align:'center'});
+
+  // Divider
+  doc.setDrawColor(26,86,219);
+  doc.setLineWidth(0.6);
+  doc.line(margin, 17, pw-margin, 17);
+
+  // Form title
+  doc.setFontSize(11);
+  doc.setFont('helvetica','normal');
+  doc.setTextColor(60,60,60);
+  doc.text('Post Dated Cheques Management Schedule', pw/2, 23, {align:'center'});
+
+  doc.setDrawColor(200,200,200);
+  doc.setLineWidth(0.3);
+  doc.line(margin, 25.5, pw-margin, 25.5);
+
+  // Meta fields
+  doc.setFontSize(9);
+  let y=32;
+  const drawField=(label,value,x,fw)=>{
+    doc.setFont('helvetica','bold');doc.setTextColor(100,100,100);
+    doc.text(label+': ',x,y);
+    const lw=doc.getTextWidth(label+': ');
+    doc.setFont('helvetica','normal');doc.setTextColor(30,30,30);
+    doc.text(value||'—',x+lw,y);
+    doc.setDrawColor(180,180,180);doc.setLineWidth(0.3);
+    doc.line(x,y+1.5,x+fw,y+1.5);
+  };
+  drawField('Account Number',getVal('m-acc'),margin,56);
+  drawField('Customer Name',getVal('m-name'),margin+62,56);
+  drawField('Branch / Business Unit',getVal('m-branch'),margin+124,56);
+  y+=10;
+
+  // Table
+  const rows=[];
+  document.querySelectorAll('#tbody tr').forEach((tr,i)=>{
+    const cells=tr.querySelectorAll('input');
+    const dateVal=cells[0].value;
+    let dateStr=dateVal;
+    if(dateVal){const d=new Date(dateVal);if(!isNaN(d))dateStr=d.toLocaleDateString('en-GB');}
+    const amt=parseFloat(cells[5].value.replace(/,/g,''));
+    rows.push([i+1,dateStr||'',cells[1].value||'',cells[2].value||'',cells[3].value||'',cells[4].value||'',isNaN(amt)?'':amt.toFixed(2)]);
+  });
+
+  doc.autoTable({
+    startY:y,
+    head:[['#','Banking Date','Bank Code','Branch Code','Drawer of Cheque','Cheque No.','Cheque Amount']],
+    body:rows.length?rows:[['','','','','','','']],
+    foot:[['','','','','','Grand Total',document.getElementById('total').textContent]],
+    margin:{left:margin,right:margin},
+    styles:{fontSize:9,cellPadding:3,lineColor:[210,214,220],lineWidth:0.3,textColor:[30,30,30]},
+    headStyles:{fillColor:[26,86,219],textColor:255,fontStyle:'bold',fontSize:9,halign:'center'},
+    footStyles:{fillColor:[232,240,254],textColor:[18,64,168],fontStyle:'bold',fontSize:10},
+    columnStyles:{
+      0:{halign:'center',cellWidth:10},
+      1:{halign:'center',cellWidth:26},
+      2:{halign:'center',cellWidth:20},
+      3:{halign:'center',cellWidth:22},
+      4:{halign:'left'},
+      5:{halign:'center',cellWidth:24},
+      6:{halign:'right',cellWidth:28}
+    },
+    alternateRowStyles:{fillColor:[248,250,255]},
+    showFoot:'lastPage',
+    didDrawPage:()=>{
+      const pg=doc.internal.getCurrentPageInfo().pageNumber;
+      const total=doc.internal.getNumberOfPages();
+      doc.setFontSize(8);doc.setTextColor(150,150,150);
+      doc.text(`Page ${pg} of ${total}`,pw/2,290,{align:'center'});
+    }
+  });
+
+  // Signature
+  let sy=doc.lastAutoTable.finalY+12;
+  if(sy>270){doc.addPage();sy=20;}
+  doc.setDrawColor(160,160,160);doc.setLineWidth(0.4);
+  doc.line(margin,sy+8,margin+70,sy+8);
+  doc.setFontSize(8.5);doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);
+  doc.text('Authorized Signature',margin,sy+13);
+  const sigVal=getVal('sig-name');
+  if(sigVal){doc.setFont('times','italic');doc.setFontSize(11);doc.setTextColor(30,30,30);doc.text(sigVal,margin+2,sy+6);}
+  const sigDate=getVal('sig-date');
+  if(sigDate){const d=new Date(sigDate);if(!isNaN(d)){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(30,30,30);doc.text('Date: '+d.toLocaleDateString('en-GB'),margin+80,sy+8);}}
+
+  doc.save('PD_Cheque_Schedule.pdf');
+}
+updateUI();
+</script>
